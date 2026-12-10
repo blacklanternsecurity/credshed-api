@@ -27,6 +27,8 @@ $ npm run serve
 $ npm run build
 ~~~
 
+* TLS: on first start nginx generates a self-signed certificate in `./deploy/` (`credshed.crt`, `credshed.key`, never committed). Set `CREDSHED_TLS_CN` to the name clients use, or put your own certificate and key at those two paths before starting.
+
 * Bring up the API via docker-compose
 NOTE: make sure you're back inside the `credshed-api` directory
 ~~~

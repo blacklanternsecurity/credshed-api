@@ -1,0 +1,3 @@
+# TLS pair generated at deploy time (deploy/05-credshed-tls.sh); never commit it
+deploy/credshed.crt
+deploy/credshed.key
