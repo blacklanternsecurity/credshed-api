@@ -7,10 +7,14 @@ services:
     volumes:
       - ./deploy:/opt/credshed/deploy
       - ./deploy/nginx.conf:/etc/nginx/conf.d/credshed.conf
+      - ./deploy/05-credshed-tls.sh:/docker-entrypoint.d/05-credshed-tls.sh:ro
       - ./lib/credshed-gui/dist:/opt/credshed/credshed-gui
     ports:
       - 80:80
       - 443:443
+    environment:
+      # name on the self-signed certificate generated at first start (default: credshed)
+      - CREDSHED_TLS_CN=${CREDSHED_TLS_CN:-credshed}
     depends_on:
       - api
     restart: unless-stopped
